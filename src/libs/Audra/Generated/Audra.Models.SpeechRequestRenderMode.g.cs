@@ -4,8 +4,11 @@
 namespace Audra
 {
     /// <summary>
-    /// `fast` (default) = Modal GPU. `standard` = Modal CPU.<br/>
-    /// Aliases `gpu` / `cpu` accepted.
+    /// Render mode is constrained by model tier. `audra-essential` and<br/>
+    /// `audra-plus` are CPU tiers (Essential uses the private M2 worker when<br/>
+    /// enabled); `audra-pro` and `audra-conversations` are GPU tiers.<br/>
+    /// Aliases `gpu` / `cpu` are accepted only when compatible with the<br/>
+    /// requested model; incompatible explicit modes are rejected.
     /// </summary>
     public enum SpeechRequestRenderMode
     {
