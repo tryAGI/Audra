@@ -81,8 +81,11 @@ or when you want to force a specific G2P backend regardless of voice name.
     private static Option<global::Audra.SpeechRequestRenderMode?> RenderMode { get; } = new(
         name: @"--render-mode")
     {
-        Description = @"`fast` (default) = Modal GPU. `standard` = Modal CPU.
-Aliases `gpu` / `cpu` accepted.
+        Description = @"Render mode is constrained by model tier. `audra-essential` and
+`audra-plus` are CPU tiers (Essential uses the private M2 worker when
+enabled); `audra-pro` and `audra-conversations` are GPU tiers.
+Aliases `gpu` / `cpu` are accepted only when compatible with the
+requested model; incompatible explicit modes are rejected.
 ",
     };
 
