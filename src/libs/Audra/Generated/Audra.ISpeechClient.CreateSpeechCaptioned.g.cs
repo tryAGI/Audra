@@ -60,6 +60,25 @@ namespace Audra
         /// </summary>
         /// <param name="xAudraCommercialUse"></param>
         /// <param name="request"></param>
+        /// <param name="destination">The buffer writer the response body is written to without materializing a byte array.</param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <returns>The number of bytes written to <paramref name="destination"/>.</returns>
+        /// <exception cref="global::Audra.ApiException"></exception>
+        global::System.Threading.Tasks.Task<long> CreateSpeechCaptionedWriteToAsync(
+
+            global::Audra.CaptionedSpeechRequest request,
+            global::System.Buffers.IBufferWriter<byte> destination,
+            global::Audra.CreateSpeechCaptionedXAudraCommercialUse? xAudraCommercialUse = default,
+            global::Audra.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Synthesize speech with word-level caption timestamps<br/>
+        /// Returns MP3/WAV plus estimated word timestamps in the `X-Captions-Json` response header.<br/>
+        /// Timestamps are duration-weighted estimates (not forced alignment). Max **50,000** characters.
+        /// </summary>
+        /// <param name="xAudraCommercialUse"></param>
+        /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Audra.ApiException"></exception>
